@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriMotion Comidas - Tu Guía de Alimentación Saludable</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-blue-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="text-3xl">🥗</div>
+                    <h1 class="text-2xl font-bold text-gray-800">FitFood</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <button onclick="showSection('meals')" class="nav-btn text-green-600 font-semibold">Comidas</button>
+                    <button onclick="showSection('plans')" class="nav-btn text-green-600 font-semibold">Planes</button>
+                    <button onclick="showSection('calculator')" class="nav-btn text-green-600 font-semibold">Calculadora</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Meals Section -->
+        <div id="meals-section" class="section">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Comidas Saludables</h2>
+                <p class="text-gray-600 text-lg">Descubre opciones nutritivas para cada momento del día</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="filterMeals('all')" class="filter-btn bg-green-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-green-600 transition-colors">
+                    Todas
+                </button>
+                <button onclick="filterMeals('desayuno')" class="filter-btn bg-orange-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-orange-600 transition-colors">
+                    🌅 Desayunos
+                </button>
+                <button onclick="filterMeals('almuerzo')" class="filter-btn bg-yellow-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-yellow-600 transition-colors">
+                    ☀️ Almuerzos
+                </button>
+                <button onclick="filterMeals('cena')" class="filter-btn bg-purple-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-purple-600 transition-colors">
+                    🌙 Cenas
+                </button>
+                <button onclick="filterMeals('merienda')" class="filter-btn bg-pink-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-pink-600 transition-colors">
+                    🍎 Meriendas
+                </button>
+            </div>
+
+            <!-- Meals Grid -->
+            <div id="meals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Meals will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Plans Section -->
+        <div id="plans-section" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Planes de Dieta</h2>
+                <p class="text-gray-600 text-lg">Elige el plan que mejor se adapte a tus objetivos</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Plan cards will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div id="calculator-section" class="section hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Calculadora Nutricional</h2>
+                <p class="text-gray-600 text-lg">Calcula tus necesidades calóricas diarias</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
+                <form id="calorie-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Edad</label>
+                            <input type="number" id="age" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="25" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Peso (kg)</label>
+                            <input type="number" id="weight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="70" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Altura (cm)</label>
+                            <input type="number" id="height" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="175" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Sexo</label>
+                            <select id="gender" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                                <option value="">Seleccionar</option>
+                                <option value="male">Masculino</option>
+                                <option value="female">Femenino</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Nivel de Actividad</label>
+                        <select id="activity" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                            <option value="">Seleccionar</option>
+                            <option value="1.2">Sedentario (poco o ningún ejercicio)</option>
+                            <option value="1.375">Ligeramente activo (ejercicio ligero 1-3 días/semana)</option>
+                            <option value="1.55">Moderadamente activo (ejercicio moderado 3-5 días/semana)</option>
+                            <option value="1.725">Muy activo (ejercicio intenso 6-7 días/semana)</option>
+                            <option value="1.9">Extremadamente activo (ejercicio muy intenso, trabajo físico)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">Objetivo</label>
+                        <select id="goal" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                            <option value="">Seleccionar</option>
+                            <option value="lose">Perder peso (-500 cal/día)</option>
+                            <option value="maintain">Mantener peso</option>
+                            <option value="gain">Ganar masa muscular (+300 cal/día)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors">
+                        Calcular Calorías
+                    </button>
+                </form>
+
+                <div id="calorie-result" class="hidden mt-6 p-6 bg-green-50 rounded-lg">
+                    <!-- Results will be shown here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for meal details -->
+    <div id="meal-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modal-title" class="text-2xl font-bold text-gray-800"></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div id="modal-content">
+                    <!-- Modal content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Meals data
+        const meals = [
+            {
+                id: 1,
+                name: "Avena con Frutas y Nueces",
+                type: "desayuno",
+                calories: 320,
+                protein: 12,
+                carbs: 45,
+                fat: 8,
+                benefits: ["Alto en fibra", "Proteína completa", "Energía sostenida"],
+                ingredients: ["1 taza de avena", "1 plátano", "2 cdas de nueces", "1 cda de miel", "Canela al gusto"],
+                preparation: "Cocina la avena con agua o leche vegetal. Añade el plátano en rodajas, las nueces picadas, miel y canela.",
+                icon: "🥣"
+            },
+            {
+                id: 2,
+                name: "Smoothie Verde Proteico",
+                type: "desayuno",
+                calories: 280,
+                protein: 25,
+                carbs: 30,
+                fat: 5,
+                benefits: ["Alto en proteína", "Vitaminas y minerales", "Hidratante"],
+                ingredients: ["1 scoop proteína vegetal", "1 taza espinacas", "1/2 aguacate", "1 manzana verde", "Agua de coco"],
+                preparation: "Licúa todos los ingredientes hasta obtener una consistencia suave. Sirve inmediatamente.",
+                icon: "🥤"
+            },
+            {
+                id: 3,
+                name: "Ensalada de Quinoa con Pollo",
+                type: "almuerzo",
+                calories: 450,
+                protein: 35,
+                carbs: 40,
+                fat: 12,
+                benefits: ["Proteína magra", "Carbohidratos complejos", "Antioxidantes"],
+                ingredients: ["150g pechuga de pollo", "1 taza quinoa cocida", "Vegetales mixtos", "Aceite de oliva", "Limón"],
+                preparation: "Cocina el pollo a la plancha. Mezcla la quinoa con vegetales frescos, pollo y aliña con aceite de oliva y limón.",
+                icon: "🥗"
+            },
+            {
+                id: 4,
+                name: "Bowl de Salmón y Vegetales",
+                type: "almuerzo",
+                calories: 520,
+                protein: 40,
+                carbs: 25,
+                fat: 28,
+                benefits: ["Omega-3", "Proteína de calidad", "Antiinflamatorio"],
+                ingredients: ["200g salmón", "Brócoli", "Batata asada", "Aguacate", "Semillas de sésamo"],
+                preparation: "Asa el salmón y la batata. Cocina el brócoli al vapor. Sirve todo en un bowl con aguacate y semillas.",
+                icon: "🐟"
+            },
+            {
+                id: 5,
+                name: "Pechuga de Pollo con Verduras",
+                type: "cena",
+                calories: 380,
+                protein: 42,
+                carbs: 15,
+                fat: 8,
+                benefits: ["Bajo en calorías", "Alto en proteína", "Fácil digestión"],
+                ingredients: ["200g pechuga de pollo", "Calabacín", "Pimientos", "Cebolla", "Hierbas aromáticas"],
+                preparation: "Cocina el pollo a la plancha con hierbas. Saltea las verduras con un poco de aceite de oliva.",
+                icon: "🍗"
+            },
+            {
+                id: 6,
+                name: "Pescado Blanco con Espárragos",
+                type: "cena",
+                calories: 320,
+                protein: 38,
+                carbs: 8,
+                fat: 6,
+                benefits: ["Bajo en grasa", "Rico en proteína", "Vitaminas del grupo B"],
+                ingredients: ["180g pescado blanco", "Espárragos verdes", "Limón", "Ajo", "Perejil"],
+                preparation: "Cocina el pescado al horno con limón y hierbas. Asa los espárragos hasta que estén tiernos.",
+                icon: "🐠"
+            },
+            {
+                id: 7,
+                name: "Yogur Griego con Berries",
+                type: "merienda",
+                calories: 180,
+                protein: 15,
+                carbs: 20,
+                fat: 3,
+                benefits: ["Probióticos", "Antioxidantes", "Saciante"],
+                ingredients: ["1 taza yogur griego", "Arándanos", "Fresas", "1 cda almendras", "Stevia"],
+                preparation: "Mezcla el yogur con las frutas y almendras. Endulza con stevia si es necesario.",
+                icon: "🍓"
+            },
+            {
+                id: 8,
+                name: "Hummus con Vegetales",
+                type: "merienda",
+                calories: 150,
+                protein: 8,
+                carbs: 18,
+                fat: 6,
+                benefits: ["Fibra", "Proteína vegetal", "Vitaminas"],
+                ingredients: ["3 cdas hummus", "Zanahoria", "Apio", "Pepino", "Pimientos"],
+                preparation: "Corta los vegetales en bastones. Sirve con el hummus como dip.",
+                icon: "🥕"
+            }
+        ];
+
+        // Diet plans data
+        const dietPlans = [
+            {
+                id: 1,
+                name: "Plan Pérdida de Peso",
+                description: "Diseñado para crear un déficit calórico saludable",
+                duration: "4 semanas",
+                calories: "1400-1600 cal/día",
+                benefits: ["Pérdida de grasa", "Mantiene músculo", "Sostenible"],
+                meals: ["Desayuno: 300 cal", "Almuerzo: 450 cal", "Cena: 400 cal", "2 Meriendas: 200 cal c/u"],
+                color: "bg-red-500",
+                icon: "📉"
+            },
+            {
+                id: 2,
+                name: "Plan Ganancia Muscular",
+                description: "Optimizado para el crecimiento muscular y recuperación",
+                duration: "6 semanas",
+                calories: "2200-2500 cal/día",
+                benefits: ["Aumento de masa", "Mejor recuperación", "Más energía"],
+                meals: ["Desayuno: 500 cal", "Almuerzo: 650 cal", "Cena: 600 cal", "3 Meriendas: 250 cal c/u"],
+                color: "bg-blue-500",
+                icon: "💪"
+            },
+            {
+                id: 3,
+                name: "Plan Mantenimiento",
+                description: "Para mantener tu peso actual y estilo de vida saludable",
+                duration: "Indefinido",
+                calories: "1800-2000 cal/día",
+                benefits: ["Peso estable", "Energía constante", "Flexible"],
+                meals: ["Desayuno: 400 cal", "Almuerzo: 550 cal", "Cena: 500 cal", "2 Meriendas: 225 cal c/u"],
+                color: "bg-green-500",
+                icon: "⚖️"
+            }
+        ];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMeals();
+            renderPlans();
+        });
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-green-100');
+            });
+            event.target.classList.add('bg-green-100');
+        }
+
+        // Render meals
+        function renderMeals(filter = 'all') {
+            const mealsGrid = document.getElementById('meals-grid');
+            const filteredMeals = filter === 'all' ? meals : meals.filter(meal => meal.type === filter);
+            
+            mealsGrid.innerHTML = filteredMeals.map(meal => `
+                <div class="meal-card bg-white rounded-xl shadow-lg p-6 card-hover cursor-pointer fade-in" onclick="showMealDetails(${meal.id})">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-4xl">${meal.icon}</div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold">
+                            ${meal.type.charAt(0).toUpperCase() + meal.type.slice(1)}
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">${meal.name}</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">${meal.calories}</div>
+                            <div class="text-sm text-gray-600">Calorías</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-blue-600">${meal.protein}g</div>
+                            <div class="text-sm text-gray-600">Proteína</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${meal.benefits.slice(0, 2).map(benefit => 
+                            `<span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs">${benefit}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter meals
+        function filterMeals(type) {
+            renderMeals(type);
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-2');
+            });
+            event.target.classList.add('ring-2', 'ring-offset-2');
+        }
+
+        // Render diet plans
+        function renderPlans() {
+            const plansContainer = document.getElementById('plans-section').querySelector('.grid');
+            
+            plansContainer.innerHTML = dietPlans.map(plan => `
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                    <div class="${plan.color} text-white p-6 text-center">
+                        <div class="text-4xl mb-2">${plan.icon}</div>
+                        <h3 class="text-2xl font-bold">${plan.name}</h3>
+                        <p class="text-lg opacity-90">${plan.calories}</p>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">${plan.description}</p>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Duración: ${plan.duration}</h4>
+                        </div>
+                        <div class="mb-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Beneficios:</h4>
+                            <ul class="space-y-1">
+                                ${plan.benefits.map(benefit => 
+                                    `<li class="text-sm text-gray-600">• ${benefit}</li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-800 mb-2">Distribución:</h4>
+                            <ul class="space-y-1">
+                                ${plan.meals.map(meal => 
+                                    `<li class="text-sm text-gray-600">• ${meal}</li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                        <button class="w-full ${plan.color} text-white py-2 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                            Comenzar Plan
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show meal details in modal
+        function showMealDetails(mealId) {
+            const meal = meals.find(m => m.id === mealId);
+            const modal = document.getElementById('meal-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            
+            modalTitle.textContent = meal.name;
+            modalContent.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">${meal.icon}</div>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-green-50 p-3 rounded-lg">
+                                <div class="text-2xl font-bold text-green-600">${meal.calories}</div>
+                                <div class="text-sm text-gray-600">Calorías</div>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded-lg">
+                                <div class="text-2xl font-bold text-blue-600">${meal.protein}g</div>
+                                <div class="text-sm text-gray-600">Proteína</div>
+                            </div>
+                            <div class="bg-purple-50 p-3 rounded-lg">
+                                <div class="text-2xl font-bold text-purple-600">${meal.carbs}g</div>
+                                <div class="text-sm text-gray-600">Carbos</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-2">Beneficios:</h4>
+                        <ul class="space-y-2 mb-4">
+                            ${meal.benefits.map(benefit => 
+                                `<li class="flex items-center text-sm text-gray-600">
+                                    <span class="text-green-500 mr-2">✓</span>${benefit}
+                                </li>`
+                            ).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-3">Ingredientes:</h4>
+                        <ul class="space-y-2">
+                            ${meal.ingredients.map(ingredient => 
+                                `<li class="text-sm text-gray-600">• ${ingredient}</li>`
+                            ).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-800 mb-3">Preparación:</h4>
+                        <p class="text-sm text-gray-600">${meal.preparation}</p>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('meal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Calorie calculator
+        document.getElementById('calorie-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseInt(document.getElementById('height').value);
+            const gender = document.getElementById('gender').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+            const goal = document.getElementById('goal').value;
+            
+            // Calculate BMR using Mifflin-St Jeor Equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            
+            // Calculate TDEE
+            const tdee = bmr * activity;
+            
+            // Adjust for goal
+            let targetCalories = tdee;
+            let goalText = '';
+            if (goal === 'lose') {
+                targetCalories = tdee - 500;
+                goalText = 'para perder peso';
+            } else if (goal === 'gain') {
+                targetCalories = tdee + 300;
+                goalText = 'para ganar masa muscular';
+            } else {
+                goalText = 'para mantener peso';
+            }
+            
+            // Calculate macros
+            const protein = Math.round(weight * 2.2); // 2.2g per kg
+            const fat = Math.round(targetCalories * 0.25 / 9); // 25% of calories from fat
+            const carbs = Math.round((targetCalories - (protein * 4) - (fat * 9)) / 4);
+            
+            // Show results
+            const resultDiv = document.getElementById('calorie-result');
+            resultDiv.innerHTML = `
+                <h3 class="text-xl font-bold text-green-800 mb-4">Tus Resultados</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">${Math.round(targetCalories)}</div>
+                        <div class="text-sm text-gray-600">Calorías diarias ${goalText}</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600">${Math.round(bmr)}</div>
+                        <div class="text-sm text-gray-600">Metabolismo basal (BMR)</div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                    <h4 class="font-semibold mb-2">Distribución de Macronutrientes:</h4>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-blue-600">${protein}g</div>
+                            <div class="text-sm text-gray-600">Proteína</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-green-600">${carbs}g</div>
+                            <div class="text-sm text-gray-600">Carbohidratos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-yellow-600">${fat}g</div>
+                            <div class="text-sm text-gray-600">Grasas</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            resultDiv.classList.remove('hidden');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('meal-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986b421ce51fb52e',t:'MTc1OTE0NjU3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
